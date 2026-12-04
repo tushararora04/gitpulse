@@ -30,6 +30,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     GitHub({
       clientId: process.env.GITHUB_CLIENT_ID,
       clientSecret: process.env.GITHUB_CLIENT_SECRET,
+      // GitHub now returns `iss` on the OAuth callback (RFC 9207); this next-auth
+      // beta expects "https://authjs.dev" unless the real issuer is set.
+      issuer: "https://github.com/login/oauth",
       authorization: {
         params: {
           scope: "read:user user:email read:org",
